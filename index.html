@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>belliee 様 M&Aコーポレートサイト制作ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --dark: #1a1a1a;
+    --dark-mid: #2a2a2a;
+    --gray: #f0eeea;
+    --gray-mid: #c8c4bc;
+    --warm-white: #faf9f6;
+    --text-dark: #111111;
+    --text-mid: #3a3a3a;
+    --text-light: #7a7a7a;
+    --gold: #c8a96e;
+    --gold-light: #f7f1e8;
+    --blue: #1a3a6e;
+    --blue-light: #e8eef7;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* ===== MOBILE FIRST ===== */
+  .page-layout { display: flex; flex-direction: column; }
+
+  .header-sidebar {
+    background: var(--black);
+    color: white;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    font-family: 'DM Mono', monospace;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.4rem;
+    line-height: 1.75;
+    margin-bottom: 0.8rem;
+    color: #fff;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.8;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-note {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-nav { display: none; }
+  .sidebar-footer { display: none; }
+
+  /* ===== MAIN ===== */
+  .content-main { padding: 2.5rem 1.25rem; }
+
+  /* ===== CONCEPT ===== */
+  .concept-hero {
+    margin-bottom: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .concept-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .concept-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.55rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .concept-body {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.95;
+  }
+
+  /* ===== SECTIONS ===== */
+  .proposal-card {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proposal-card:last-of-type { border-bottom: none; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-num {
+    width: 26px;
+    height: 26px;
+    background: var(--black);
+    color: white;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .section-title h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== DESIGN DIRECTION ===== */
+  .direction-box {
+    background: var(--black);
+    color: white;
+    padding: 1.5rem 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .direction-box .label {
+    font-size: 0.67rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    opacity: 0.8;
+  }
+
+  .direction-box h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 0.6rem;
+    line-height: 1.65;
+  }
+
+  .direction-box p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.85;
+  }
+
+  /* ===== TARGET ===== */
+  .target-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .target-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+  }
+
+  .target-tag {
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    background: var(--gold-light);
+    color: #8a6a30;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .target-text h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .target-text p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== PAGE STRUCTURE ===== */
+  .page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .page-item { display: flex; }
+
+  .page-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  .page-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gray-mid);
+    margin-top: 16px;
+    flex-shrink: 0;
+  }
+
+  .page-dot.key { background: var(--gold); }
+
+  .page-connector {
+    width: 1px;
+    flex: 1;
+    background: rgba(0,0,0,0.1);
+    margin: 3px 0;
+  }
+
+  .page-item:last-child .page-connector { display: none; }
+
+  .page-content {
+    flex: 1;
+    padding: 0.8rem 0 0.8rem 0.3rem;
+  }
+
+  .page-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .page-content p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    margin-bottom: 0.3rem;
+  }
+
+  .page-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+  }
+
+  .page-tag.brand  { background: var(--gold-light); color: #8a6a30; }
+  .page-tag.trust  { background: var(--blue-light); color: var(--blue); }
+  .page-tag.action { background: var(--gray); color: var(--text-light); }
+
+  /* ===== DESIGN NOTES ===== */
+  .design-note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .design-note-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .design-note-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--black);
+    color: var(--gold);
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .design-note-text h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  .design-note-text p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .process-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .process-num {
+    font-size: 0.62rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--gold);
+    background: var(--black);
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .process-text h4 {
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+  }
+
+  .process-text p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .schedule-item.highlight {
+    background: var(--black);
+    border-color: var(--black);
+  }
+
+  .schedule-period {
+    font-size: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .schedule-item.highlight .schedule-period { color: var(--gold); opacity: 0.8; }
+
+  .schedule-task {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .schedule-item.highlight .schedule-task { color: rgba(255,255,255,0.85); }
+
+  .schedule-note {
+    font-size: 0.79rem;
+    color: var(--text-mid);
+    background: var(--gold-light);
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--gold);
+    line-height: 1.75;
+  }
+
+  /* ===== CTA ===== */
+  .cta-card {
+    background: var(--black);
+    color: white;
+    padding: 2.2rem 1.5rem;
+    border-bottom: none !important;
+  }
+
+  .cta-message {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .portfolio-link-box {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .portfolio-link-box span {
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    opacity: 0.7;
+  }
+
+  .portfolio-link-box a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    word-break: break-all;
+  }
+
+  /* ===== FOOTER ===== */
+  .proposal-footer {
+    padding: 1.8rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+  }
+
+  .footer-note {
+    font-size: 0.73rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+  }
+
+  .copyright { font-size: 0.7rem; color: #ccc; font-family: 'DM Mono', monospace; }
+
+  /* ===== DESKTOP (768px以上) ===== */
+  @media (min-width: 768px) {
+    .page-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 100vh;
+    }
+
+    .header-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-nav {
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .header-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .header-nav a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-nav a::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+      opacity: 0.4;
+      transition: width 0.2s, opacity 0.2s;
+    }
+
+    .header-nav a:hover { color: rgba(255,255,255,0.85); }
+    .header-nav a:hover::before { width: 22px; opacity: 0.8; }
+
+    .sidebar-footer {
+      display: block;
+      margin-top: auto;
+      padding-top: 2rem;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.18);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .content-main {
+      padding: 4rem 3rem;
+      max-width: 760px;
+    }
+
+    /* PC: schedule 4列 */
+    .schedule-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .schedule-item {
+      display: block;
+      border: none;
+      padding: 1rem 0.9rem;
+    }
+
+    .schedule-period { margin-bottom: 0.4rem; }
+
+    .cta-card { padding: 2.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-layout">
+
+  <header class="header-sidebar">
+    <div class="badge">PROPOSAL</div>
+    <h1 class="hero-title">M&Aを見据えた<br>ブランディング重視<br>コーポレートサイト<br>制作ご提案</h1>
+    <p class="hero-subtitle">ご応募した件について、サイト構成とデザインイメージをまとめました。参考になれば幸いです。</p>
+    <p class="hero-note">LP Studio Nova</p>
+    <div style="width:32px;height:1px;background:var(--gold);margin:1.5rem 0;opacity:.3;"></div>
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#concept">制作の考え方</a></li>
+        <li><a href="#target">ターゲットと訴求軸</a></li>
+        <li><a href="#structure">ページ構成案</a></li>
+        <li><a href="#design">デザインの方向性</a></li>
+        <li><a href="#process">進め方</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer"><p>LP Studio Nova</p></div>
+  </header>
+
+  <main class="content-main">
+
+    <section id="concept" class="concept-hero">
+      <p class="concept-label">Concept</p>
+      <h2 class="concept-headline">
+        「この会社と組みたい」と<br>思わせる、信頼と<br>ビジョンのサイトへ。
+      </h2>
+      <p class="concept-body">
+        M&Aを見据えたコーポレートサイトは、単なる会社紹介ではありません。M&A仲介会社・会社売却を検討する企業・士業など、意思決定層の35〜60代に「この会社は信頼できる」「ビジョンが明確だ」「人が見える」と感じてもらうことが最重要です。参考サイト群（coralcap.co、rebita.co.jp等）に共通するのは、情報量を絞り、余白と写真で会社の空気感を伝えるアプローチ。スタイリッシュさと信頼感を両立した、5〜10年使えるサイトを設計します。
+      </p>
+    </section>
+
+    <section id="target" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>ターゲットと訴求軸</h2>
+      </div>
+      <div class="target-list">
+        <div class="target-item">
+          <span class="target-tag">M&A</span>
+          <div class="target-text">
+            <h4>M&A仲介会社・FA（ファイナンシャルアドバイザー）</h4>
+            <p>買い手・売り手双方の信頼性評価が重要。財務健全性・経営者のビジョン・チームの実力を短時間で判断する。</p>
+          </div>
+        </div>
+        <div class="target-item">
+          <span class="target-tag">売却</span>
+          <div class="target-text">
+            <h4>会社売却・事業承継を検討している企業</h4>
+            <p>「買い手として信頼できるか」「自社の事業や従業員を任せられるか」を重視。経営者の人柄・理念が伝わることが決め手になる。</p>
+          </div>
+        </div>
+        <div class="target-item">
+          <span class="target-tag">士業</span>
+          <div class="target-text">
+            <h4>士業・専門家（弁護士・税理士・公認会計士等）</h4>
+            <p>専門性・実績・コミュニケーション能力を重視。「一緒に仕事をしやすいか」が連携判断の基準になる。</p>
+          </div>
+        </div>
+        <div class="target-item">
+          <span class="target-tag">協力</span>
+          <div class="target-text">
+            <h4>協力会社・パートナー企業</h4>
+            <p>事業の方向性・成長性・チームの雰囲気を重視。長期的なパートナーシップを結べるかを見極めている。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>ページ構成案（約15ページ）</h2>
+      </div>
+      <div class="page-list">
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot key"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>トップページ（TOP）</h4>
+            <p>会社のビジョン・空気感を一瞬で伝えるファーストビュー。写真または動画で経営者・チームの存在感を打ち出し、「人が見える会社」の印象を作ります。</p>
+            <span class="page-tag brand">BRAND</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot key"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>会社のビジョン・ミッション</h4>
+            <p>「なぜこの会社は存在するのか」を言語化。M&Aを通じて何を実現したいかというビジョンが、意思決定層の共感を呼びます。</p>
+            <span class="page-tag brand">BRAND</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>事業内容・サービス紹介</h4>
+            <p>提供しているサービス・強みを整理。「何ができるか」ではなく「どんな価値を提供するか」という視点でまとめます。</p>
+            <span class="page-tag trust">TRUST</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot key"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>代表・経営陣プロフィール</h4>
+            <p>経営者の顔・経歴・想いを丁寧に掲載。「人が見える」ことがM&A相手への信頼感の核心です。インタビュー形式でビジョンを語る構成も効果的です。</p>
+            <span class="page-tag brand">BRAND</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>チーム・メンバー紹介</h4>
+            <p>主要メンバーの顔・役割・バックグラウンドを掲載。「5〜10名規模ながら信頼できるチームがある」ことを伝えます。</p>
+            <span class="page-tag trust">TRUST</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>実績・事例紹介</h4>
+            <p>これまでの事業実績・取り組み事例を掲載。数字・ビフォーアフター・クライアントの声で「実力のある会社」を証明します。</p>
+            <span class="page-tag trust">TRUST</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>会社概要</h4>
+            <p>設立・資本金・所在地・役員構成などの基本情報。M&A相手が必ず確認する情報を、見やすく整理します。</p>
+            <span class="page-tag trust">TRUST</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>ニュース・お知らせ</h4>
+            <p>事業の進捗・メディア掲載・採用情報などを定期的に発信。「動いている会社」の鮮度を保ちます。</p>
+            <span class="page-tag action">INFO</span>
+          </div>
+        </div>
+        <div class="page-item">
+          <div class="page-line"><div class="page-dot key"></div><div class="page-connector"></div></div>
+          <div class="page-content">
+            <h4>お問い合わせ</h4>
+            <p>M&A相談・パートナー連携・採用など、目的別に問い合わせ先を整理。意思決定者が迷わず連絡できる設計にします。</p>
+            <span class="page-tag action">ACTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="design" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">3</div>
+        <h2>デザインの方向性</h2>
+      </div>
+
+      <div class="direction-box">
+        <p class="label">// DESIGN CONCEPT</p>
+        <h4>「スタイリッシュ × 信頼感」<br>余白と写真で語る、大人のコーポレートサイト</h4>
+        <p>参考サイト群に共通するのは「情報量を絞り、余白で格を出す」アプローチです。黒・白・グレーを基調とし、アクセントカラーを一色に絞ることで、洗練された印象と読みやすさを両立します。介護・福祉系の「優しすぎるデザイン」でも、トレンド寄りの「軽いデザイン」でもない、長く使える重厚感のあるサイトを目指します。</p>
+      </div>
+
+      <div class="design-note-list">
+        <div class="design-note-item">
+          <div class="design-note-icon">T</div>
+          <div class="design-note-text">
+            <h4>タイポグラフィ：明朝×ゴシックの組み合わせ</h4>
+            <p>見出しに明朝体を使うことで格式と落ち着きを演出。本文はゴシックで読みやすさを確保。フォントだけで「上質な会社」の印象を作ります。</p>
+          </div>
+        </div>
+        <div class="design-note-item">
+          <div class="design-note-icon">C</div>
+          <div class="design-note-text">
+            <h4>カラー：黒・白・グレーベース＋アクセント1色</h4>
+            <p>メインカラーを黒・白・グレーで構成し、アクセントを1色（ゴールド系または深いネイビー等）に絞ります。色数を絞ることで信頼感と統一感が生まれます。</p>
+          </div>
+        </div>
+        <div class="design-note-item">
+          <div class="design-note-icon">P</div>
+          <div class="design-note-text">
+            <h4>写真：経営者・チームの顔が見える構成</h4>
+            <p>フルスクリーンの人物写真でサイトに「温度感」を与えます。素材として写真・テキストをご提供いただけるとのことで、その素材を最大限に活かした構成にします。</p>
+          </div>
+        </div>
+        <div class="design-note-item">
+          <div class="design-note-icon">S</div>
+          <div class="design-note-text">
+            <h4>構成：ワイヤーフレームをベースに磨き上げ</h4>
+            <p>当社にてワイヤーフレームを作成済みとのことで、その構成をベースにデザイン・テキストのブラッシュアップ提案も行います。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">4</div>
+        <h2>進め方</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item">
+          <span class="process-num">01</span>
+          <div class="process-text">
+            <h4>ヒアリング・ワイヤーフレーム確認</h4>
+            <p>作成済みのワイヤーフレームをもとに、デザインの方向性・優先ページ・素材の確認を行います。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">02</span>
+          <div class="process-text">
+            <h4>デザイン提案・ブラッシュアップ</h4>
+            <p>TOPページのデザイン案を提出。構成・テキストのブラッシュアップ提案も合わせて行います。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">03</span>
+          <div class="process-text">
+            <h4>全ページデザイン・コーディング</h4>
+            <p>承認いただいたデザインをもとに、全ページのHTML/CSSコーディングを行います。レスポンシブ対応込みです。</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="process-num">04</span>
+          <div class="process-text">
+            <h4>確認・修正・納品</h4>
+            <p>テスト環境での確認・修正対応後、HTMLファイル形式で納品します。公開サポートも対応可能です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">5</div>
+        <h2>スケジュール感</h2>
+      </div>
+      <div class="schedule-list">
+        <div class="schedule-item">
+          <p class="schedule-period">4月中旬</p>
+          <p class="schedule-task">ヒアリング・WF確認・デザイン方向性確定</p>
+        </div>
+        <div class="schedule-item highlight">
+          <p class="schedule-period">4月下旬</p>
+          <p class="schedule-task">デザイン提案・ブラッシュアップ・承認</p>
+        </div>
+        <div class="schedule-item highlight">
+          <p class="schedule-period">5月上旬</p>
+          <p class="schedule-task">全ページコーディング・レスポンシブ対応</p>
+        </div>
+        <div class="schedule-item">
+          <p class="schedule-period">5月中旬〜末</p>
+          <p class="schedule-task">確認・修正・納品・公開</p>
+        </div>
+      </div>
+      <div class="schedule-note">
+        5月末の公開予定に対応できるスケジュールです。ワイヤーフレーム・素材がご提供いただける状態からのスタートなので、スムーズに進行できると考えています。
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <p class="cta-message">もし参考になれば、<br>うれしいです。</p>
+      <p class="cta-sub">ご検討中のところ失礼いたしました。デザインのみ・コーディングのみのご提案も歓迎とのことでしたので、ご要望に合わせて柔軟に対応できます。お気軽にご相談ください。</p>
+      <div class="portfolio-link-box">
+        <span>// PORTFOLIO</span>
+        <a href="https://lp-studio-nova.github.io/lp-studio-nova-portfolio/" target="_blank" rel="noopener noreferrer">
+          lp-studio-nova.github.io/lp-studio-nova-portfolio/
+        </a>
+      </div>
+    </section>
+
+    <footer class="proposal-footer">
+      <p class="footer-note">※本ページはコーポレートサイト制作のご提案イメージです。<br>実際のデザイン・構成はヒアリング後に最適化いたします。</p>
+      <p class="copyright">&copy; LP Studio Nova</p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
